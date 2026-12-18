@@ -2,7 +2,6 @@ import os
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-from supabase import Client, create_client
 from fastapi.middleware.cors import CORSMiddleware
 # Load credentials before importing app modules that may read env vars
 load_dotenv()

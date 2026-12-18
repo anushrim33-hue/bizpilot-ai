@@ -1,0 +1,1 @@
+import React from 'react';import DocumentUpload from '../components/documents/DocumentUpload';export default function Documents(){return <><div className="page-heading"><div><h1>Documents</h1><p>Upload PDF invoices for AI extraction.</p></div></div><section className="panel" style={{padding:22}}><DocumentUpload/></section></>}

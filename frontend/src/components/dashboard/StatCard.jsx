@@ -1,0 +1,1 @@
+import React from 'react';export default function StatCard({label,value,note}){return <div className="panel stat"><span>{label}</span><strong>{value}</strong><small className="muted">{note}</small></div>}

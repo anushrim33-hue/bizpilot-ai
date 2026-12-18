@@ -1,0 +1,1 @@
+import React from 'react';export default function InvoiceCard({invoice}){return <article className="panel" style={{padding:16}}><b>{invoice.invoice_number||'Invoice'}</b><p>{invoice.vendor_name}</p><span className={`status ${invoice.review_status}`}>{invoice.review_status}</span></article>}

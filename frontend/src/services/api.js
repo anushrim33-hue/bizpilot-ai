@@ -1,0 +1,4 @@
+const BASE=import.meta.env.VITE_API_URL||'http://127.0.0.1:8000';
+export function token(){return localStorage.getItem('bizpilot_access_token')}
+export function setToken(value){value?localStorage.setItem('bizpilot_access_token',value):localStorage.removeItem('bizpilot_access_token')}
+export async function api(path,{method='GET',body,headers={},auth=true}={}){const h={...headers};if(auth&&token())h.Authorization=`Bearer ${token()}`;let b=body;if(body instanceof FormData){}else if(body&&typeof body==='object'){h['Content-Type']='application/json';b=JSON.stringify(body)}const r=await fetch(`${BASE}${path}`,{method,headers:h,body:b});const raw=await r.text();let data;try{data=raw?JSON.parse(raw):{}}catch{data={detail:raw}}if(!r.ok)throw new Error(typeof data.detail==='string'?data.detail:`API request failed (${r.status})`);return data}
